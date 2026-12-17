@@ -1,0 +1,93 @@
+# API call for user registartion
+
+###
+POST http://127.0.0.1:8000/register
+Content-Type: application/json
+
+{
+    "username": "Dhyan",
+    "email": "dhyan@gmail.com",
+    "password": "dhyan@2255"
+}
+
+# ==========================================================================
+# API call for user login
+
+###
+POST http://127.0.0.1:8000/login
+Content-Type: application/json
+
+{
+    "username": "Dhyan",
+    "password": "dhyan@2255"
+}
+
+# Abhinav abhi@12345
+# Abhi abhi@56789
+# Dhyan abhi@2255
+
+# ==========================================================================
+
+@token=a978a433433f1227d5995516a3ab341fe14df71b
+
+# ==========================================================================
+
+
+# API call for appointment
+
+###
+POST http://127.0.0.1:8000/appointment
+Content-Type: application/json
+Authorization: Token {{token}}
+
+{
+    "patient_name": "Dhyan",
+    "doctor_name": "Dr Mammooty",
+    "department": "General Medicine",
+    "appointment_date": "2026-12-30",
+    "appointment_time": "11:00:00",
+    "reason": "For buying medicine and checkup"
+}
+
+# ==========================================================================
+
+# API call for list appointment
+
+###
+GET http://127.0.0.1:8000/appointment
+Authorization: Token {{token}}
+
+# ==========================================================================
+
+# API call for list single appointment
+
+###
+GET http://127.0.0.1:8000/appointment/2
+Authorization: Token {{token}}
+
+# ==========================================================================
+
+# API call for update appointment
+
+###
+PUT http://127.0.0.1:8000/appointment/2
+Content-Type: application/json
+Authorization: Token {{token}}
+
+{
+    "patient_name": "Dhyan",
+    "doctor_name": "Dr Suresh Gopi",
+    "department": "Dermatology",
+    "appointment_date": "2027-01-05",
+    "appointment_time": "11:00:00",
+    "reason": "Skin checkup",
+    "status": "Confirmed"
+}
+
+# ==========================================================================
+
+# API call for delete appointment
+
+###
+DELETE http://127.0.0.1:8000/appointment/1
+Authorization: Token {{token}}
